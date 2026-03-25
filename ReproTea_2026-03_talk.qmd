@@ -1,0 +1,271 @@
+---
+title: "Computational Reproducibility & Docker"
+# The subtitle is an ugly hack to get the URL of the presentation on the title slide
+subtitle: https://github.com/rgayler/ReproTea_2026-03_talk
+title-slide-attributes:
+  data-background-image: ./cc_by.png
+  data-background-position: bottom 5% right 2%
+  data-background-size: 6%
+  data-background-opacity: "1"
+
+author: 
+  - name: "Ross W. Gayler"
+    orcid: 0000-0003-4679-585X
+    email: ross@rossgayler.com
+
+license: "CC BY"
+copyright: 
+  holder: Ross W. Gayler
+  year: 2026
+
+format: 
+  revealjs:
+    theme: default
+    smaller: true
+    scrollable: false
+    footer: ReproducibiliTea Melbourne 2026-03-26
+    slide-number: h.v
+    embed-resources: false # chalkboard MUST be disabled to embed resources
+    progress: true
+    chalkboard: true
+    menu:
+      numbers: true
+
+bibliography: references.bib
+csl: apa.csl
+---
+
+## Overview
+
+::: incremental
+-   Context
+
+-   More context
+
+-   Yet more context
+
+-   ☝️🙄 *Will the context never end?*
+
+-   Even *more* context
+
+-   ☝️🙄 *Aaaaargh!*
+
+-   OK, if you insist: Docker
+
+-   Target paper
+
+-   Conclusions? (in a very weak sense of the word)
+:::
+
+## Computational ubiquity
+
+Computational reproducibility is involved with anything where the result depends on computation. Computation is important because it's *very* pervasive:
+
+-   Recording and organisation of data
+-   Preprocessing and transformation of data
+-   Statistical analysis
+-   Simulation and modelling
+-   Postprocessing of results
+-   Display and presentation of results/graphics
+-   etc.
+
+## Computational sensitivity
+
+Computation is important because the details can be a major driver of the results:
+
+-   Specification/implementation of computation is very prone to "error" (broadly construed)
+
+-   It is common to not understand the implications of what has been specified/implemented
+
+-   Results can be very sensitive to minor changes in computation
+
+## Computational *reproducibility*
+
+In principle, computation should be completely deterministic, so should be completely reproducible.
+
+::: incremental
+-   I have a joke about computational reproducibility ...
+
+-   ... but it only works on my computer.
+
+-   In practice, it's even worse than that - it might not (always) work on your computer.
+
+-   Lack of reproducibility is usually caused by failing to capture all the relevant details of the computation's environment rather than indeterminism in the actual computation.
+
+    -   You didn't capture all the context required to make the computation deterministic
+:::
+
+## Reproducibility
+
+... is essential to the role of computation in research.
+
+-   If you can't reproduce a result was it even a result?
+-   Debugging/developing/understanding/improving your computational process relies on repeating the computation with controlled changes.
+    -   This could be you now.
+    -   This could be future you.
+    -   This could be other researchers.
+
+## Not a hypothetical issue
+
+Examples from @buckheitWaveLabReproducibleResearch1995 [pp. 56--58]:
+
+> *Burning the Midnight Oil.* ... writing an article with approximately 30 figures, we had to tweek various algorithms and display options to display clearly the effects we were looking for ... after an 18-hour day we had accumulated a stack of a few hundred sheets of paper ... Returning to work eight hours later, we had a question: which were the "final" versions, the ones which should go in the article? ...
+
+> *The Stolen Briefcase.* ... one of us had a briefcase stolen \[which\] contained originals of figures which had been developed while an employee of a large commercial seismic exploration outfit. The data and data processing equipment which had generated the figures were proprietary. There was no reasonable prospect of ... \[reconstructing\] the figures from scratch. A manuscript had already been written. The figures were so convincing and so pivotal ... that without them, the manuscript made no sense. The manuscript had to be abandoned.
+
+------------------------------------------------------------------------
+
+> *Who's on First?* A Graduate Student comes into a Professor's office and says "that idea you told me to try - it doesn't work!" The Professor suggests to him some variation on the idea, and the Student returns a day later with the same response ... this keeps recurring day after day. After a long period of discussion, it becomes apparent that the issue really is as follows: the student actually needs to provide the Professor with detailed information so they could explore four branches on a decision tree:
+>
+> -   Is the idea itself incorrect?
+> -   Or is the idea okay, while the student's implementation of the idea is incorrect?
+> -   Or is the implementation okay, while the student's invocation of the algorithm used incorrect parameters?
+> -   Or is the invocation okay while the student's display of the results actually focuses on the wrong aspect of the problem?
+>
+> Mere oral communications are completely inadequate to do any of this ...
+
+------------------------------------------------------------------------
+
+> *A Year is a Long Time in this Business.* ... about a year after one of us had done some work and written an article (and basically forgot the details of the work he had done), he had the occasion to apply the methods of the article on a newly-arrived dataset. When he went back to the old software library to try and do it, he couldn't remember how the software worked - invocation sequences, data structures, etc. In the end, he abandoned the project \[because he didn't have time to get back into it\].
+
+> *A La Recherche des Parametres Perdus.* ... one of us read a paper ... that was very interesting ... and wanted to try \[the method\] out. Unfortunately, from the paper itself he couldn't figure out what ... parameters were being used. He spoke to the author of the paper, who replied, "... the reason we didn't give many details in the paper was that we forgot which parameters gave the nice picture you see in the published article; when we tried to reconstruct that figure using parameters that we thought had been used, we only got ugly looking results. So we knew there had been some parameter settings which worked well, and perhaps one day we would stumble on them again; but we thought it best to leave things vague."
+
+## A slogan
+
+> ... these experiences are utterly common; they are the dominant experiences of researchers in those fields which rely on computational experiments. **Researchers in those fields can't reproduce their own work; students in those fields can't explain to their advisers the difficulties they are having, and researchers in those fields can't reproduce the work of others**. ... see the situation as it really is: a scandal. For a field to qualify as a science, it is important first and foremost that published work be reproducible by others. ... However, computational results are not reproducible ...
+>
+> In all such fields, we can distill Claerbout's insight into a slogan:
+>
+> **An article about computational science in a scientific publication is not the scholarship itself, it is merely advertising of the scholarship. The actual scholarship is the complete software development environment and the complete set of instructions which generated the figures**.
+
+[@buckheitWaveLabReproducibleResearch1995]
+
+## Essence of reproducibility
+
+Minimal reproducibility:
+
+-   Provide *everything* required to enable anybody to re-execute exactly the same computational process.
+    -   You could do this by providing a completely opaque, black-box copy of your system.
+
+Useful reproducibility:
+
+-   Provide everything as executable, human-editable specifications that can be understood and *modified.*
+    -   Understanding often requires modification to see what changes as a result.
+    -   This implies that the system is *built* from the specification.
+
+## Example reproducibility guidelines
+
+Ten Simple Rules for Reproducible Computational Research [@sandveTenSimpleRules2013]\
+*(The devil is in the detail)*
+
+1.  For every result, keep track of how it was produced
+
+2.  Avoid manual data manipulation steps
+
+3.  **Archive exact versions of all external programs used** ⟵ *problematic & relevant here*
+
+4.  Version control all custom scripts
+
+5.  Record all intermediate results, when possible in standardized formats
+
+6.  For analyses that include randomness, note underlying random seeds
+
+7.  Always store raw data behind plots
+
+8.  Generate hierarchical analysis output, allowing layers of increasing detail to be inspected
+
+9.  Connect textual statements to underlying results
+
+10. Provide public access to scripts, runs, and results
+
+## Dependency hell
+
+::::: columns
+::: {.column width="40%"}
+![Modification of <https://xkcd.com/2347/>](dependency_xkcd-2347_modified.png)
+:::
+
+::: {.column width="60%"}
+-   Sooooooooooo many dependencies!
+
+    -   Some are determined statically from the specification, and some determined dynamically from the run-time environment
+
+-   "Archive the versions of all external programs used"
+
+    -   The version you used may have been compiled for your specific environment or may dynamically depend on aspects of your run-time environment
+    -   Commercial software/services may not be available to all researchers, may not be archivable, and may change at the drop of a hat
+
+-   Aim for an accessible, archivable, isolated computational environment that contains nothing that isn't explicitly specified
+:::
+:::::
+
+## Use Docker (they said)!
+
+::::: columns
+::: {.column width="40%"}
+![Docker vs Virtual Machine, @marwickComputationalReproducibilityArchaeological2017 [Figure 5]](Marwick%20-%202017%20-%20Fig%205.png)
+:::
+
+::: {.column width="60%"}
+-   Provides isolated run-time environment (like VM)
+
+-   Content of environment is set up by executable specification (unlike VM)
+
+-   Promoted as good practice for reproducibility by people who know what they're doing, e.g. @boettigerIntroductionDockerReproducible2015, @marwickComputationalReproducibilityArchaeological2017
+
+However:
+
+-   Docker was developed for [**devops**](https://en.wikipedia.org/wiki/DevOps "https://en.wikipedia.org/wiki/DevOps") (immediate reproducibility, cheap spin-up), not computational reproducibility in support of research
+-   It turns out that immediate reproducibility is not the same thing as longer term reproducibility
+:::
+:::::
+
+## Docker in practice
+
+-   You can run a saved image or rebuild an image from the specification
+    -   A saved image may not have been archived
+    -   If you want to modify anything you need to modify the specification and rebuild the image
+-   Rebuilding from the specification typically runs standard package managers (e.g. `dpkg`, `pip`), which typically use the latest version of every package
+    -   ... which may not be the version you wanted
+
+------------------------------------------------------------------------
+
+@guilloteauLongitudinalStudySoftware2025 took 5 Docker specifications from a conference requiring reproducibility and rebuilt them monthly for 7 months
+
+![Evolution of packages over time @guilloteauLongitudinalStudySoftware2025 [Figue 2]](Guilloteau%20-%202025%20-%20Fig%202.png)
+
+-   Similar results reported in @malkaDockerDoesNot2026
+-   Not quite as bad as it looks because version changes don't *necessarily* materially alter results - but they might
+-   But changes are accumulating very rapidly
+-   The authors make some suggestions for better alternatives to Docker (e.g. [Nix](https://en.wikipedia.org/wiki/Nix_(package_manager) "https://en.wikipedia.org/wiki/Nix_(package_manager)") and [Guix](https://en.wikipedia.org/wiki/GNU_Guix "https://en.wikipedia.org/wiki/GNU_Guix"))
+
+## Conclusions (individual responses)
+
+Individual responses to promote computational reproducibility
+
+-   Computational reproducibility is hard
+-   Computational reproducibility is not absolute
+-   Computational reproducibility costs effort, both during environment creation and subsequent re-use
+-   What you think works may not be as good as you think
+-   Better to accept the inevitability of decay and think in terms of multiple layers of defence to mitigate the impact of decay
+-   Whatever you do as a good-faith effort is probably better than most of your colleagues
+-   Use only free open-source software
+
+------------------------------------------------------------------------
+
+## Conclusions (systemic responses)
+
+Systemic responses to promote computational reproducibility
+
+-   Institutions/funders/conferences/publications require reproducibility
+
+-   Institutions/funders/publications provide support for reproducibility
+
+    -   Development of tools/infrastructure/guidelines
+    -   Funding of Research Software Engineers
+    -   Researcher training
+
+## References
+
+::: {#refs}
+:::
